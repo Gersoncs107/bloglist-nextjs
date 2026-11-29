@@ -9,7 +9,7 @@ export default function NavBar() {
   return (
     <nav className="bg-gray-800 text-white px-6 py-3 flex items-center gap-4">
 
-       <NavLink href="/blogs">home</NavLink>
+       <NavLink href="/">home</NavLink>
           {" | "}
           <NavLink href="/blogs">blogs</NavLink>
           {" | "}
