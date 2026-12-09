@@ -23,6 +23,11 @@ export const generateToken = async () => {
   revalidatePath("/me")
 }
 
+type RegisterState = {
+  error: string
+  field: "" | "username" | "password" | "passwordConfirm"
+}
+
 export const registerUser = async (
   prevState: { error: string },
   formData: FormData,
