@@ -9,7 +9,7 @@ const inputClass =
   "mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
 
 export default function RegisterPage() {
-  const [state, formAction, isPending] = useActionState(registerUser, { error: "" })
+  const [state, formAction, isPending] = useActionState(registerUser, { error: "", field: ""})
 
   return (
     <div className="max-w-md mx-auto p-6">
