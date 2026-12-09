@@ -29,7 +29,7 @@ type RegisterState = {
 }
 
 export const registerUser = async (
-  prevState: { error: string },
+  prevState: RegisterState,
   formData: FormData,
 ) => {
   const username = (formData.get("username") as string)?.trim()
