@@ -15,7 +15,7 @@ export default function RegisterPage() {
     <div className="max-w-md mx-auto p-6">
       <h2 className="mb-4 text-2xl font-bold">Register</h2>
 
-      <form action={formAction} className="space-y-4">
+      <form action={formAction} className="space-y-4" noValidate>
         <label className={labelClass}>
           Username
           <input type="text" name="username" required minLength={4} className={inputClass} />
