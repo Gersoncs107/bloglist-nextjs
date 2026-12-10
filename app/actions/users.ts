@@ -31,22 +31,21 @@ type RegisterState = {
 export const registerUser = async (
   prevState: RegisterState,
   formData: FormData,
-) => {
+): Promise<RegisterState> => {
+
   const username = (formData.get("username") as string)?.trim()
   const name = (formData.get("name") as string)?.trim()
   const password = formData.get("password") as string
   const passwordConfirm = formData.get("passwordConfirm") as string
 
   if (!username || username.length < 4) {
-    return { error: "Username must be at least 4 characters long" }
+    return { field: "username", error: "Username must be at least 4 characters long" }
   }
-
   if (!password || password.length < 4) {
-    return { error: "Password must be at least 4 characters long" }
+    return { field: "password", error: "Password must be at least 4 characters long" }
   }
-
   if (password !== passwordConfirm) {
-    return { error: "Passwords do not match" }
+    return { field: "passwordConfirm", error: "Passwords do not match" }
   }
 
   const [existingUser] = await db
@@ -56,7 +55,7 @@ export const registerUser = async (
     .limit(1)
 
   if (existingUser) {
-    return { error: "Username already exists" }
+    return { field: "username", error: "Username already exists" }
   }
 
   const passwordHash = await bcrypt.hash(password, 10)
