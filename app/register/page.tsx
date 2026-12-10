@@ -32,7 +32,7 @@ export default function RegisterPage() {
         </label>
 
         <label className={labelClass}>
-          Password Confirm
+          Confirm Password
           <input type="password" name="passwordConfirm" required minLength={4} className={inputClass} />
         </label>
 
