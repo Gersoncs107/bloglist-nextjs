@@ -24,6 +24,7 @@ export default function LoginPage() {
     if (result?.error) {
       setError("Invalid username or password")
     } else {
+      showNotification("Logged in successfully", "success")
       router.push("/")
       router.refresh()
     }
