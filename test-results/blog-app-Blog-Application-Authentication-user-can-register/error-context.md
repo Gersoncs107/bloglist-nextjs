@@ -16,7 +16,7 @@ Test timeout of 30000ms exceeded.
 ```
 
 ```
-Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+Error: page.goto: Test timeout of 30000ms exceeded.
 Call log:
   - navigating to "http://localhost:3000/register", waiting until "load"
 
@@ -36,7 +36,7 @@ Call log:
   9   |   test.describe("Authentication", () => {
   10  |     test("user can register", async ({ page }) => {
 > 11  |       await page.goto("/register")
-      |                  ^ Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+      |                  ^ Error: page.goto: Test timeout of 30000ms exceeded.
   12  | 
   13  |       await page.getByLabel("Username", { exact: true }).fill("testuser")
   14  |       await page.getByLabel("Name", { exact: true }).fill("Test User")

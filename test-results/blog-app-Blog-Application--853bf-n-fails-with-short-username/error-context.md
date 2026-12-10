@@ -18,59 +18,8 @@ Test timeout of 30000ms exceeded.
 ```
 Error: locator.fill: Test timeout of 30000ms exceeded.
 Call log:
-  - waiting for getByLabel('Confirm Password', { exact: true })
+  - waiting for getByLabel('Username', { exact: true })
 
-```
-
-# Page snapshot
-
-```yaml
-- generic [ref=e1]:
-  - navigation [ref=e2]:
-    - link "home" [ref=e3] [cursor=pointer]:
-      - /url: /
-    - text: "|"
-    - link "blogs" [ref=e4] [cursor=pointer]:
-      - /url: /blogs
-    - text: "|"
-    - link "users" [ref=e5] [cursor=pointer]:
-      - /url: /users
-    - text: "|"
-    - link "login" [ref=e6] [cursor=pointer]:
-      - /url: /login
-    - text: "|"
-    - link "register" [ref=e7] [cursor=pointer]:
-      - /url: /register
-  - generic [ref=e8]:
-    - heading "Register" [level=2] [ref=e9]
-    - generic [ref=e10]:
-      - generic [ref=e11]:
-        - text: Username
-        - textbox "Username" [ref=e12]: usr
-      - generic [ref=e13]:
-        - text: Name
-        - textbox "Name" [ref=e14]: Test User
-      - generic [ref=e15]:
-        - text: Password
-        - textbox "Password" [active] [ref=e16]: testpass123
-      - generic [ref=e17]:
-        - text: Password Confirm
-        - textbox "Password Confirm" [ref=e18]
-      - button "Register" [ref=e19] [cursor=pointer]
-    - paragraph [ref=e20]:
-      - text: Already have an account?
-      - link "Login" [ref=e21] [cursor=pointer]:
-        - /url: /login
-  - generic [ref=e26] [cursor=pointer]:
-    - button "Open Next.js Dev Tools" [ref=e27]
-    - generic [ref=e31]:
-      - button "Open issues overlay" [ref=e32]:
-        - generic [ref=e33]:
-          - generic [aria-hidden] [ref=e34]: "0"
-          - generic [ref=e35]: "1"
-        - generic [ref=e36]: Insight
-      - button "Collapse issues badge" [ref=e37]
-  - alert [ref=e40]
 ```
 
 # Test source
@@ -104,13 +53,13 @@ Call log:
   26  |     test("registration fails with short username", async ({ page }) => {
   27  |       await page.goto("/register")
   28  | 
-  29  |       await page.getByLabel("Username", { exact: true }).fill("usr")
+> 29  |       await page.getByLabel("Username", { exact: true }).fill("usr")
+      |                                                          ^ Error: locator.fill: Test timeout of 30000ms exceeded.
   30  |       await page.getByLabel("Name", { exact: true }).fill("Test User")
   31  |       await page.getByLabel("Password", { exact: true }).fill("testpass123")
   32  |       await page
   33  |         .getByLabel("Confirm Password", { exact: true })
-> 34  |         .fill("testpass123")
-      |          ^ Error: locator.fill: Test timeout of 30000ms exceeded.
+  34  |         .fill("testpass123")
   35  | 
   36  |       await page.getByTestId("register-button").click()
   37  | 
@@ -206,9 +155,4 @@ Call log:
   127 |       await expect(
   128 |         page.getByRole("link", { name: "register", exact: true }),
   129 |       ).toBeVisible()
-  130 |     })
-  131 | 
-  132 |     test("navigation links change after login", async ({ page }) => {
-  133 |       await createUser("testuser", "Test User", "testpass123")
-  134 |       await loginUser(page, "testuser", "testpass123")
 ```

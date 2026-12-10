@@ -6,58 +6,13 @@
 
 # Test info
 
-- Name: blog-app.spec.ts >> Blog Application >> Authentication >> logged in user can see their info
-- Location: tests\blog-app.spec.ts:83:5
+- Name: blog-app.spec.ts >> Blog Application >> Blogs >> user cannot create blog without being logged in
+- Location: tests\blog-app.spec.ts:213:5
 
 # Error details
 
 ```
-Error: expect(locator).toBeVisible() failed
-
-Locator: getByTestId('user-username')
-Expected: visible
-Timeout: 5000ms
-Error: element(s) not found
-
-Call log:
-  - Expect "toBeVisible" getByTestId('user-username') with timeout 5000ms
-  - waiting for getByTestId('user-username')
-
-```
-
-```yaml
-- navigation:
-  - link "home":
-    - /url: /
-  - text: "|"
-  - link "blogs":
-    - /url: /blogs
-  - text: "|"
-  - link "users":
-    - /url: /users
-  - text: "|"
-  - link "create new":
-    - /url: /blogs/new
-  - text: "|"
-  - link "me":
-    - /url: /me
-  - text: "|"
-  - emphasis: Test User logged in
-  - button "logout"
-- heading "My Profile" [level=2]
-- paragraph: "Name: Test User"
-- paragraph: "Username: testuser"
-- separator
-- heading "Reading List" [level=3]
-- heading "Unread (0)" [level=4]
-- paragraph: No unread blogs.
-- heading "Read (0)" [level=4]
-- paragraph: No blogs read yet.
-- separator
-- heading "API Token" [level=3]
-- paragraph: No token has been generated yet.
-- button "Generate New Token"
-- alert
+Test timeout of 30000ms exceeded while running "beforeEach" hook.
 ```
 
 # Test source
@@ -67,7 +22,8 @@ Call log:
   2   | import { resetDatabase, createUser, loginUser, createBlog } from "./helpers"
   3   | 
   4   | test.describe("Blog Application", () => {
-  5   |   test.beforeEach(async () => {
+> 5   |   test.beforeEach(async () => {
+      |        ^ Test timeout of 30000ms exceeded while running "beforeEach" hook.
   6   |     await resetDatabase()
   7   |   })
   8   | 
@@ -153,8 +109,7 @@ Call log:
   88  |       await page.goto("/me")
   89  | 
   90  |       // Should show username on me page
-> 91  |       await expect(page.getByTestId("user-username")).toBeVisible()
-      |                                                       ^ Error: expect(locator).toBeVisible() failed
+  91  |       await expect(page.getByTestId("user-username")).toBeVisible()
   92  |     })
   93  | 
   94  |     test("user can logout", async ({ page }) => {
@@ -169,90 +124,4 @@ Call log:
   103 |       // Should redirect and show login link in navbar
   104 |       await expect(
   105 |         page.getByRole("link", { name: "login", exact: true }),
-  106 |       ).toBeVisible()
-  107 |     })
-  108 |   })
-  109 | 
-  110 |   test.describe("Navigation", () => {
-  111 |     test("home page can be opened", async ({ page }) => {
-  112 |       await page.goto("/")
-  113 | 
-  114 |       // Should show the homepage content
-  115 |       await expect(page).toHaveURL("/")
-  116 |     })
-  117 | 
-  118 |     test("navigation links are visible for non-logged in user", async ({
-  119 |       page,
-  120 |     }) => {
-  121 |       await page.goto("/")
-  122 | 
-  123 |       // Should show login and register links in navbar
-  124 |       await expect(
-  125 |         page.getByRole("link", { name: "login", exact: true }),
-  126 |       ).toBeVisible()
-  127 |       await expect(
-  128 |         page.getByRole("link", { name: "register", exact: true }),
-  129 |       ).toBeVisible()
-  130 |     })
-  131 | 
-  132 |     test("navigation links change after login", async ({ page }) => {
-  133 |       await createUser("testuser", "Test User", "testpass123")
-  134 |       await loginUser(page, "testuser", "testpass123")
-  135 | 
-  136 |       await page.goto("/")
-  137 | 
-  138 |       // Login and Register links in navbar should not be visible
-  139 |       await expect(
-  140 |         page.getByRole("link", { name: "login", exact: true }),
-  141 |       ).not.toBeVisible()
-  142 |       await expect(
-  143 |         page.getByRole("link", { name: "register", exact: true }),
-  144 |       ).not.toBeVisible()
-  145 | 
-  146 |       // User-specific links should be visible
-  147 |       await expect(
-  148 |         page.getByRole("link", { name: "me", exact: true }),
-  149 |       ).toBeVisible()
-  150 |     })
-  151 | 
-  152 |     test("user can navigate to blogs page", async ({ page }) => {
-  153 |       await page.goto("/")
-  154 | 
-  155 |       // Click on blogs link in navbar
-  156 |       const blogsLink = page.getByRole("link", { name: "blogs", exact: true })
-  157 |       await blogsLink.click()
-  158 | 
-  159 |       await expect(page).toHaveURL("/blogs")
-  160 |     })
-  161 | 
-  162 |     test("logged in user can navigate to create blog page", async ({
-  163 |       page,
-  164 |     }) => {
-  165 |       await createUser("testuser", "Test User", "testpass123")
-  166 |       await loginUser(page, "testuser", "testpass123")
-  167 | 
-  168 |       await page.goto("/")
-  169 | 
-  170 |       // Navigate to new blog page
-  171 |       await page.goto("/blogs/new")
-  172 | 
-  173 |       await expect(page).toHaveURL("/blogs/new")
-  174 |     })
-  175 | 
-  176 |     test("user can navigate to users page", async ({ page }) => {
-  177 |       await page.goto("/")
-  178 | 
-  179 |       // Click on users link in navbar (first one)
-  180 |       const usersLink = page
-  181 |         .getByRole("navigation")
-  182 |         .getByRole("link", { name: "users" })
-  183 |       await usersLink.click()
-  184 | 
-  185 |       await expect(page).toHaveURL("/users")
-  186 |     })
-  187 |   })
-  188 | 
-  189 |   test.describe("Blogs", () => {
-  190 |     test.beforeEach(async () => {
-  191 |       await createUser("testuser", "Test User", "testpass123")
 ```

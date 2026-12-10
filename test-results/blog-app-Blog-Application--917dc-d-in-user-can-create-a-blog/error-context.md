@@ -63,16 +63,8 @@ Call log:
           - /placeholder: https://example.com
           - text: http://testblog.com
       - button "Create" [ref=f1e19] [cursor=pointer]
-  - generic [ref=f1e24] [cursor=pointer]:
-    - button "Open Next.js Dev Tools" [ref=f1e25]
-    - generic [ref=f1e29]:
-      - button "Open issues overlay" [ref=f1e30]:
-        - generic [ref=f1e31]:
-          - generic [aria-hidden] [ref=f1e32]: "0"
-          - generic [ref=f1e33]: "1"
-        - generic [ref=f1e34]: Insight
-      - button "Collapse issues badge" [ref=f1e35]
-  - alert [ref=f1e38]
+  - button "Open Next.js Dev Tools" [ref=f1e25] [cursor=pointer]
+  - alert [ref=f1e29]
 ```
 
 # Test source

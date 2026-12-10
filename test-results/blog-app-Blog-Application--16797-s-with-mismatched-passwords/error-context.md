@@ -16,9 +16,9 @@ Test timeout of 30000ms exceeded.
 ```
 
 ```
-Error: locator.fill: Test timeout of 30000ms exceeded.
+Error: locator.click: Test timeout of 30000ms exceeded.
 Call log:
-  - waiting for getByLabel('Confirm Password', { exact: true })
+  - waiting for getByTestId('register-button')
 
 ```
 
@@ -52,25 +52,17 @@ Call log:
         - textbox "Name" [ref=e14]: Test User
       - generic [ref=e15]:
         - text: Password
-        - textbox "Password" [active] [ref=e16]: testpass123
+        - textbox "Password" [ref=e16]: testpass123
       - generic [ref=e17]:
-        - text: Password Confirm
-        - textbox "Password Confirm" [ref=e18]
+        - text: Confirm Password
+        - textbox "Confirm Password" [active] [ref=e18]: differentpass
       - button "Register" [ref=e19] [cursor=pointer]
     - paragraph [ref=e20]:
       - text: Already have an account?
       - link "Login" [ref=e21] [cursor=pointer]:
         - /url: /login
-  - generic [ref=e26] [cursor=pointer]:
-    - button "Open Next.js Dev Tools" [ref=e27]
-    - generic [ref=e31]:
-      - button "Open issues overlay" [ref=e32]:
-        - generic [ref=e33]:
-          - generic [aria-hidden] [ref=e34]: "0"
-          - generic [ref=e35]: "1"
-        - generic [ref=e36]: Insight
-      - button "Collapse issues badge" [ref=e37]
-  - alert [ref=e40]
+  - button "Open Next.js Dev Tools" [ref=e27] [cursor=pointer]
+  - alert [ref=e31]
 ```
 
 # Test source
@@ -125,10 +117,10 @@ Call log:
   47  |       await page.getByLabel("Password", { exact: true }).fill("testpass123")
   48  |       await page
   49  |         .getByLabel("Confirm Password", { exact: true })
-> 50  |         .fill("differentpass")
-      |          ^ Error: locator.fill: Test timeout of 30000ms exceeded.
+  50  |         .fill("differentpass")
   51  | 
-  52  |       await page.getByTestId("register-button").click()
+> 52  |       await page.getByTestId("register-button").click()
+      |                                                 ^ Error: locator.click: Test timeout of 30000ms exceeded.
   53  | 
   54  |       // Should show error message
   55  |       await expect(page.getByTestId("passwordConfirm-error")).toBeVisible()
@@ -227,4 +219,6 @@ Call log:
   148 |         page.getByRole("link", { name: "me", exact: true }),
   149 |       ).toBeVisible()
   150 |     })
+  151 | 
+  152 |     test("user can navigate to blogs page", async ({ page }) => {
 ```

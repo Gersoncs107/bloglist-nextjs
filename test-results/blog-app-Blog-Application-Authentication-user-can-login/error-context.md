@@ -12,59 +12,50 @@
 # Error details
 
 ```
-Test timeout of 30000ms exceeded.
-```
+Error: expect(page).toHaveURL(expected) failed
 
-```
-Error: locator.click: Test timeout of 30000ms exceeded.
+Expected: "http://localhost:3000/"
+Received: "http://localhost:3000/login"
+Timeout:  5000ms
+
 Call log:
-  - waiting for getByTestId('login-button')
+  - Expect "toHaveURL" with timeout 5000ms
+    11 × locator resolved to <html lang="en">…</html>
+       - unexpected value "http://localhost:3000/login"
 
 ```
-
-# Page snapshot
 
 ```yaml
-- generic [ref=e1]:
-  - navigation [ref=e2]:
-    - link "home" [ref=e3] [cursor=pointer]:
-      - /url: /
-    - text: "|"
-    - link "blogs" [ref=e4] [cursor=pointer]:
-      - /url: /blogs
-    - text: "|"
-    - link "users" [ref=e5] [cursor=pointer]:
-      - /url: /users
-    - text: "|"
-    - link "login" [ref=e6] [cursor=pointer]:
-      - /url: /login
-    - text: "|"
-    - link "register" [ref=e7] [cursor=pointer]:
-      - /url: /register
-  - generic [ref=e8]:
-    - heading "Login" [level=2] [ref=e9]
-    - generic [ref=e10]:
-      - generic [ref=e11]:
-        - text: Username
-        - textbox "Username" [ref=e12]: testuser
-      - generic [ref=e13]:
-        - text: Password
-        - textbox "Password" [active] [ref=e14]: testpass123
-      - button "Login" [ref=e15] [cursor=pointer]
-    - paragraph [ref=e16]:
-      - text: No account?
-      - link "Register" [ref=e17] [cursor=pointer]:
-        - /url: /register
-  - generic [ref=e22] [cursor=pointer]:
-    - button "Open Next.js Dev Tools" [ref=e23]
-    - generic [ref=e27]:
-      - button "Open issues overlay" [ref=e28]:
-        - generic [ref=e29]:
-          - generic [aria-hidden] [ref=e30]: "0"
-          - generic [ref=e31]: "1"
-        - generic [ref=e32]: Insight
-      - button "Collapse issues badge" [ref=e33]
-  - alert [ref=e36]
+- navigation:
+  - link "home":
+    - /url: /
+  - text: "|"
+  - link "blogs":
+    - /url: /blogs
+  - text: "|"
+  - link "users":
+    - /url: /users
+  - text: "|"
+  - link "create new":
+    - /url: /blogs/new
+  - text: "|"
+  - link "me":
+    - /url: /me
+  - text: "|"
+  - emphasis: Test User logged in
+  - button "logout"
+- status: Logged in successfully
+- heading "Login" [level=2]
+- text: Username
+- textbox "Username": testuser
+- text: Password
+- textbox "Password": testpass123
+- button "Login"
+- paragraph:
+  - text: No account?
+  - link "Register":
+    - /url: /register
+- alert
 ```
 
 # Test source
@@ -133,11 +124,11 @@ Call log:
   61  |       await page.goto("/login")
   62  |       await page.getByLabel("Username", { exact: true }).fill("testuser")
   63  |       await page.getByLabel("Password", { exact: true }).fill("testpass123")
-> 64  |       await page.getByTestId("login-button").click()
-      |                                              ^ Error: locator.click: Test timeout of 30000ms exceeded.
+  64  |       await page.getByTestId("login-button").click()
   65  | 
   66  |       // Should redirect to home page and show success notification
-  67  |       await expect(page).toHaveURL("/")
+> 67  |       await expect(page).toHaveURL("/")
+      |                          ^ Error: expect(page).toHaveURL(expected) failed
   68  |       await expect(page.getByTestId("notification")).toBeVisible()
   69  |     })
   70  | 
@@ -235,4 +226,7 @@ Call log:
   162 |     test("logged in user can navigate to create blog page", async ({
   163 |       page,
   164 |     }) => {
+  165 |       await createUser("testuser", "Test User", "testpass123")
+  166 |       await loginUser(page, "testuser", "testpass123")
+  167 | 
 ```

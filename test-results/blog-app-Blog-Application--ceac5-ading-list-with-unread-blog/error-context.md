@@ -57,16 +57,8 @@ Call log:
         - generic [ref=f3e18]: 0 likes
         - button "Add Like" [ref=f3e20] [cursor=pointer]
         - button "Add to Reading List" [ref=f3e22] [cursor=pointer]
-  - generic [ref=f3e27] [cursor=pointer]:
-    - button "Open Next.js Dev Tools" [ref=f3e28]
-    - generic [ref=f3e32]:
-      - button "Open issues overlay" [ref=f3e33]:
-        - generic [ref=f3e34]:
-          - generic [aria-hidden] [ref=f3e35]: "0"
-          - generic [ref=f3e36]: "1"
-        - generic [ref=f3e37]: Insight
-      - button "Collapse issues badge" [ref=f3e38]
-  - alert [ref=f3e41]: Test Blog
+  - button "Open Next.js Dev Tools" [ref=f3e28] [cursor=pointer]
+  - alert [ref=f3e32]: Test Blog
 ```
 
 # Test source
