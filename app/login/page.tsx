@@ -56,7 +56,7 @@ export default function LoginPage() {
         </label>
 
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p data-testid="error-message" role="alert" className="text-sm text-red-600">
             {error}
           </p>
         )}
