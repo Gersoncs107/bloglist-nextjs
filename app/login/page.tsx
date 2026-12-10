@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 export default function LoginPage() {
+  const { showNotification } = useNotification()
   const router = useRouter()
   const [error, setError] = useState("")
 
