@@ -25,7 +25,7 @@ export const generateToken = async () => {
 
 type RegisterState = {
   error: string
-  field: "" | "username" | "password" | "passwordConfirm"
+  field: "" | "username" | "name" | "password" | "passwordConfirm"
 }
 
 export const registerUser = async (
@@ -41,6 +41,9 @@ export const registerUser = async (
   if (!username || username.length < 4) {
     return { field: "username", error: "Username must be at least 4 characters long" }
   }
+  if (!name) {
+  return { field: "name", error: "Name is required" }
+}
   if (!password || password.length < 4) {
     return { field: "password", error: "Password must be at least 4 characters long" }
   }
