@@ -66,6 +66,7 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
               <input type="hidden" name="id" value={blog.id} />
               <button
                 type="submit"
+                data-testid="add-to-reading-list-button"
                 className="cursor-pointer rounded bg-green-600 px-4 py-2 text-white hover:bg-green-700"
               >
                 Add to Reading List
