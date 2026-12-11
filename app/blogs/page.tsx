@@ -32,6 +32,7 @@ const Blogs = async ({
           className="flex-1 rounded border border-gray-300 bg-white px-3 py-2 text-gray-900"
         />
         <button
+          data-testid="search-button"
           type="submit"
           className="cursor-pointer rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
         >
