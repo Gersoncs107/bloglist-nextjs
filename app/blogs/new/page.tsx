@@ -83,6 +83,7 @@ const NewBlog = () => {
 
         <button
           type="submit"
+          data-testid="create-blog-button"
           disabled={isPending}
           className="w-full cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
