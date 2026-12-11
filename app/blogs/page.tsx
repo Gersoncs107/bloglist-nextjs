@@ -24,6 +24,7 @@ const Blogs = async ({
 
       <Form action="/blogs" className="mb-6 flex gap-2">
         <input
+          data-testid="filter-input"
           name="filter"
           type="text"
           placeholder="Search by title"
