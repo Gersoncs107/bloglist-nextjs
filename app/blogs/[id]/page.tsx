@@ -27,9 +27,9 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
         ← Back to blogs
       </Link>
 
-      <article className="mt-4 rounded-lg border border-gray-300 p-6 shadow-sm">
-        <h1 className="text-3xl font-bold">{blog.title}</h1>
-        <p className="mt-1 text-gray-500">by {blog.author}</p>
+      <article data-testid="blog-detail" className="mt-4 ...">
+      <h1 data-testid="blog-title" className="text-3xl font-bold">{blog.title}</h1>
+      <p data-testid="blog-author" className="mt-1 text-gray-500">by {blog.author}</p>
 
         <p className="mt-4 break-all">
           {isWebUrl ? (
