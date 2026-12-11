@@ -56,7 +56,9 @@ const Blogs = async ({
               <p>ID: {blog.id}</p>
               <p>by {blog.author}</p>
               <p>Url: {blog.url}</p>
-              <p>likes: {blog.likes}</p>
+              <p>
+                {blog.likes} {blog.likes === 1 ? "like" : "likes"}
+              </p>
             </li>
           ))}
         </ul>
