@@ -143,6 +143,4 @@ const MePage = async () => {
     </div>
   )
 }
-
-
 export default MePage
