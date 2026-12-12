@@ -6,17 +6,17 @@
 
 # Test info
 
-- Name: blog-app.spec.ts >> Blog Application >> Me Page >> can mark blog as read
-- Location: tests\blog-app.spec.ts:359:5
+- Name: blog-app.spec.ts >> Blog Application >> Me Page >> shows API token section
+- Location: tests\blog-app.spec.ts:425:5
 
 # Error details
 
 ```
-Test timeout of 30000ms exceeded.
+Test timeout of 60000ms exceeded.
 ```
 
 ```
-Error: page.waitForURL: Test timeout of 30000ms exceeded.
+Error: page.waitForURL: Test timeout of 60000ms exceeded.
 =========================== logs ===========================
 waiting for navigation to "/" until "load"
 ============================================================
@@ -46,10 +46,10 @@ waiting for navigation to "/" until "load"
     - generic [ref=e10]:
       - generic [ref=e11]:
         - text: Username
-        - textbox "Username" [ref=e12]: blogowner
+        - textbox "Username" [ref=e12]: testuser
       - generic [ref=e13]:
         - text: Password
-        - textbox "Password" [ref=e14]: password123
+        - textbox "Password" [ref=e14]: testpass123
       - alert [ref=e15]: Invalid username or password
       - button "Login" [active] [ref=e16] [cursor=pointer]
     - paragraph [ref=e17]:
@@ -111,7 +111,7 @@ waiting for navigation to "/" until "load"
   46 |   await page.getByRole("button", { name: "Login" }).click()
   47 |   // Wait for navigation or notification
 > 48 |   await page.waitForURL("/")
-     |              ^ Error: page.waitForURL: Test timeout of 30000ms exceeded.
+     |              ^ Error: page.waitForURL: Test timeout of 60000ms exceeded.
   49 | }
   50 | 
   51 | export const createBlog = async (
