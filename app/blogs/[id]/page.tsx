@@ -83,4 +83,5 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   )
 }
 
+
 export default BlogPage
