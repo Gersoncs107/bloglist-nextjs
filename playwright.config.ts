@@ -7,6 +7,7 @@ dotenv.config({ path: process.env.CI ? ".env.test" : ".env.local", quiet: true }
 export default defineConfig({
   testDir: "./tests",
   // tests share the same database, so they can not be run in parallel
+  globalSetup: "./tests/global-setup.ts",
   timeout: 60_000,
   expect: { timeout: 15_000 },
   workers: 1,
