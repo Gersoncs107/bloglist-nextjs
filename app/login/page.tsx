@@ -11,6 +11,12 @@ export default function LoginPage() {
   const router = useRouter()
   const [error, setError] = useState("")
 
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
+
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     const formData = new FormData(e.currentTarget)
