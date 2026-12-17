@@ -70,7 +70,8 @@ export default function LoginPage() {
         <button
           data-testid="login-button"
           type="submit"
-          className="w-full cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+          disabled={!hydrated}
+          className="w-full cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Login
         </button>
