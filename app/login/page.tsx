@@ -18,20 +18,16 @@ export default function LoginPage() {
   )
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
+  e.preventDefault()
+      const formData = new FormData(e.currentTarget)
 
-    const credentials = {
-      username: formData.get("username"),
-      password: formData.get("password"),
-      redirect: false,
-  }
+      const credentials = {
+        username: formData.get("username"),
+        password: formData.get("password"),
+        redirect: false,
+      }
 
-    const result = await signIn("credentials", {
-      username: formData.get("username"),
-      password: formData.get("password"),
-      redirect: false,
-    })
+  let result = await signIn("credentials", credentials)
 
     if (result?.error) {
       setError("Invalid username or password")
