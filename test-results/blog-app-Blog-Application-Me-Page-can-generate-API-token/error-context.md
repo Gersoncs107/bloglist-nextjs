@@ -6,8 +6,8 @@
 
 # Test info
 
-- Name: blog-app.spec.ts >> Blog Application >> Navigation >> navigation links change after login
-- Location: tests\blog-app.spec.ts:132:5
+- Name: blog-app.spec.ts >> Blog Application >> Me Page >> can generate API token
+- Location: tests\blog-app.spec.ts:434:5
 
 # Error details
 
