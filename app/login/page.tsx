@@ -21,6 +21,12 @@ export default function LoginPage() {
     e.preventDefault()
     const formData = new FormData(e.currentTarget)
 
+    const credentials = {
+      username: formData.get("username"),
+      password: formData.get("password"),
+      redirect: false,
+  }
+
     const result = await signIn("credentials", {
       username: formData.get("username"),
       password: formData.get("password"),
