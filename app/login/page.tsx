@@ -24,18 +24,22 @@ export default function LoginPage() {
       const credentials = {
         username: formData.get("username"),
         password: formData.get("password"),
-        redirect: false,
+        redirect: false as const,
       }
 
   let result = await signIn("credentials", credentials)
 
-    if (result?.error) {
-      setError("Invalid username or password")
-    } else {
-      showNotification("Logged in successfully", "success")
-      router.push("/")
-      router.refresh()
-    }
+    if (result?.error && result.error !== "CredentialsSignin") {
+    result = await signIn("credentials", credentials)
+  }
+
+  if (result?.error) {
+    setError("Invalid username or password")
+  } else {
+    showNotification("Logged in successfully", "success")
+    router.push("/")
+    router.refresh()
+  }
   }
 
   return (
