@@ -93,5 +93,4 @@ const NewBlog = () => {
     </div>
   )
 }
-
 export default NewBlog
