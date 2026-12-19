@@ -1,0 +1,44 @@
+warm-up /: 20979 ms
+warm-up /login: 10119 ms
+warm-up /register: 8508 ms
+warm-up /blogs: 21119 ms
+warm-up /blogs/new: 11103 ms
+warm-up /blogs/0: 4634 ms
+warm-up /users: 3247 ms
+warm-up /users/warmup: 3575 ms
+warm-up /me: 3198 ms
+
+Running 30 tests using 1 worker
+
+  ok  1 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (13.9s)
+  ok  2 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.8s)
+  ok  3 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.8s)
+  ok  4 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.0s)
+  ok  5 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.5s)
+  ok  6 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.6s)
+  ok  7 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.0s)
+  ok  8 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.3s)
+  ok  9 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.5s)
+  ok 10 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.0s)
+  ok 11 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (8.7s)
+  ok 12 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.1s)
+  ok 13 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (14.6s)
+  ok 14 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (13.1s)
+  ok 15 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.0s)
+  ok 16 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.2s)
+  ok 17 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.8s)
+  ok 18 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (11.4s)
+  ok 19 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (14.0s)
+  ok 20 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (12.0s)
+  ok 21 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (11.9s)
+  ok 22 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.5s)
+  ok 23 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (12.0s)
+  ok 24 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (13.7s)
+  ok 25 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (12.3s)
+  ok 26 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (12.3s)
+  ok 27 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (9.2s)
+  ok 28 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.3s)
+  ok 29 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.2s)
+  ok 30 tests\blog-app.spec.ts:425:5 › Blog Application › Me Page › shows API token section (10.1s)
+
+  30 passed (10.5m)
