@@ -66,5 +66,4 @@ const Blogs = async ({
     </div>
   )
 }
-
 export default Blogs
